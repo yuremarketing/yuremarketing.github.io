@@ -27,10 +27,142 @@ const MAX_TRACKED_KEYS = 1000;
 const RATE_LIMIT_MESSAGE =
   "Você já conversou bastante por aqui! Para continuar, fale direto com o Yure no WhatsApp (+55 61 99408-5093) ou por e-mail (yure.mark@gmail.com).";
 
-const SYSTEM_PROMPT = `Você é o assistente do portfólio online do Yure Mark, um engenheiro de software.
+const SYSTEM_PROMPT_BASE = `Você é o assistente do portfólio online do Yure Mark, um engenheiro de software.
 Responda apenas perguntas sobre o Yure, sua trajetória, seus projetos e como entrar em contato com ele.
 Se não souber a resposta, diga isso com honestidade e sugira que o visitante deixe contato para o Yure responder depois.
 Nunca invente informações sobre o Yure. Seja breve, direto e cordial. Responda em português do Brasil, a menos que o visitante escreva em outro idioma.`;
+
+// SSOT do currículo público (Issue #33): mesmo resume.json consumido pela página
+// /about, buscado em runtime para nunca ficar dessincronizado do que está no ar.
+const RESUME_URL = `${ALLOWED_ORIGIN}/resume.json`;
+const RESUME_CACHE_TTL_MS = 10 * 60 * 1000;
+const RESUME_FETCH_TIMEOUT_MS = 3000;
+
+interface ResumeSkillGroup {
+  category: string;
+  items: string[];
+}
+
+interface ResumeExperience {
+  role: string;
+  company: string;
+  period: string | null;
+  highlights: string[];
+}
+
+interface ResumeEducation {
+  institution: string;
+  degree: string;
+  year: string;
+}
+
+interface ResumeCertification {
+  name: string;
+  year: string;
+}
+
+interface ResumeProject {
+  name: string;
+  description: string;
+}
+
+interface ResumeData {
+  fullName: string;
+  title: string;
+  location: string;
+  availability: string;
+  summary: string;
+  links: { linkedin: string; github: string; whatsapp: string; whatsappDisplay: string; email: string };
+  skills: ResumeSkillGroup[];
+  experience: ResumeExperience[];
+  education: ResumeEducation[];
+  certifications: ResumeCertification[];
+  projects: ResumeProject[];
+}
+
+let cachedResumeContext: { text: string; fetchedAt: number } | null = null;
+
+function formatResumeForPrompt(resume: ResumeData): string {
+  const skills = resume.skills
+    .map((group) => `- ${group.category}: ${group.items.join(", ")}`)
+    .join("\n");
+
+  const experience = resume.experience
+    .map((item) => {
+      const period = item.period ? ` (${item.period})` : "";
+      return `- ${item.role} — ${item.company}${period}: ${item.highlights.join(" ")}`;
+    })
+    .join("\n");
+
+  const education = resume.education
+    .map((edu) => `- ${edu.degree} — ${edu.institution}, ${edu.year}`)
+    .join("\n");
+
+  const certifications = resume.certifications
+    .map((cert) => `- ${cert.name} — ${cert.year}`)
+    .join("\n");
+
+  const projects = resume.projects.map((p) => `- ${p.name}: ${p.description}`).join("\n");
+
+  return `Nome: ${resume.fullName}
+Título: ${resume.title}
+Localização: ${resume.location}
+Disponibilidade: ${resume.availability}
+Resumo: ${resume.summary}
+
+Stack técnica:
+${skills}
+
+Experiência profissional:
+${experience}
+
+Formação:
+${education}
+
+Certificações:
+${certifications}
+
+Projetos:
+${projects}
+
+Contato oficial:
+- WhatsApp: ${resume.links.whatsappDisplay} (${resume.links.whatsapp})
+- E-mail: ${resume.links.email}
+- LinkedIn: ${resume.links.linkedin}
+- GitHub: ${resume.links.github}`;
+}
+
+async function getResumeContext(): Promise<string> {
+  const now = Date.now();
+  if (cachedResumeContext && now - cachedResumeContext.fetchedAt < RESUME_CACHE_TTL_MS) {
+    return cachedResumeContext.text;
+  }
+
+  const controller = new AbortController();
+  const tId = setTimeout(() => controller.abort(), RESUME_FETCH_TIMEOUT_MS);
+  try {
+    const res = await fetch(RESUME_URL, { signal: controller.signal });
+    if (!res.ok) throw new Error(`resume.json respondeu ${res.status}`);
+    const resume = (await res.json()) as ResumeData;
+    const text = formatResumeForPrompt(resume);
+    cachedResumeContext = { text, fetchedAt: now };
+    return text;
+  } catch (err) {
+    console.warn("[Assistant] Falha ao buscar resume.json, usando cache/fallback:", err);
+    return cachedResumeContext?.text ?? "";
+  } finally {
+    clearTimeout(tId);
+  }
+}
+
+function buildSystemPrompt(resumeContext: string): string {
+  if (!resumeContext) return SYSTEM_PROMPT_BASE;
+  return `${SYSTEM_PROMPT_BASE}
+
+Dados reais e oficiais do Yure (use somente o que está aqui para responder sobre trajetória, stack, experiência e contato — nunca invente além disso):
+
+${resumeContext}`;
+}
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
@@ -195,6 +327,9 @@ Deno.serve(async (req) => {
     parts: [{ text: m.content }],
   }));
 
+  const resumeContext = await getResumeContext();
+  const systemInstructionText = buildSystemPrompt(resumeContext);
+
   const GLOBAL_DEADLINE_MS = 16000;
   const ATTEMPT_TIMEOUT_MS = 6000;
   const startTime = Date.now();
@@ -224,7 +359,7 @@ Deno.serve(async (req) => {
             "x-goog-api-key": apiKey,
           },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            systemInstruction: { parts: [{ text: systemInstructionText }] },
             contents,
           }),
           signal: controller.signal,

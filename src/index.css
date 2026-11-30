@@ -199,3 +199,15 @@ main:focus {
     animation: fadeIn 0.6s ease-out forwards;
   }
 }
+
+/* Impressão do currículo (Issue #33): some navbar, footer e assistente,
+   mantém só o conteúdo da página atual (ex.: /about) */
+@media print {
+  .navbar-header,
+  .site-footer,
+  .assistant-launcher,
+  .chat-panel,
+  .skip-link {
+    display: none !important;
+  }
+}

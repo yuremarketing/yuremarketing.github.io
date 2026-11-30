@@ -1,0 +1,120 @@
+{
+  "fullName": "Yure Mark Espíndola da Silva",
+  "title": "AI Engineer & Full Stack Developer",
+  "location": "Brasília – DF",
+  "availability": "Disponível para novas oportunidades",
+  "summary": "Profissional da área de Tecnologia da Informação com experiência sólida no ciclo de vida de desenvolvimento de software, integração de sistemas baseados em Inteligência Artificial e sustentação de infraestruturas críticas de redes e sistemas. Atuação no desenvolvimento de aplicações com recurso a Java (Spring Boot), PHP (Laravel), TypeScript, React e Python, aliando fluxos de agentes autônomos à automação corporativa. Certificado em ITIL 4 Foundation, com aplicação de normas de governança, conteinerização com Docker e gestão ágil de projetos (Scrum e PMI).",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/yuremark",
+    "github": "https://github.com/yuremarketing",
+    "whatsapp": "https://wa.me/5561994085093",
+    "whatsappDisplay": "+55 61 99408-5093",
+    "email": "yure.mark@gmail.com"
+  },
+  "skills": [
+    {
+      "category": "Linguagens e Frameworks",
+      "items": ["Java (Spring Boot)", "PHP (Laravel)", "TypeScript", "JavaScript", "Python", "Go", "React", "Next.js", "Tailwind CSS"]
+    },
+    {
+      "category": "Inteligência Artificial e Automação",
+      "items": ["Engenharia de Prompts", "Workflows de Agentes Autônomos (Agent Loop / CLI agents)", "Visão Computacional", "Extração Automatizada de Dados (Playwright, pdfplumber)"]
+    },
+    {
+      "category": "Bases de Dados e Cache",
+      "items": ["PostgreSQL", "MySQL", "Redis", "SQLite"]
+    },
+    {
+      "category": "Infraestrutura e Operações",
+      "items": ["Docker", "Linux (Ubuntu)", "Git", "GitHub Actions (CI/CD)", "Google Cloud Run", "Render", "Storages e Servidores Corporativos"]
+    },
+    {
+      "category": "Governança e Metodologias",
+      "items": ["ITIL 4 Foundation", "Scrum", "Metodologias PMI", "Arquitetura RESTful e Microsserviços"]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Analista de Sustentação de TI",
+      "company": "DAT Tecnologia",
+      "period": null,
+      "highlights": [
+        "Sustentação operacional e monitorização contínua de plataformas corporativas em ambiente de produção, com foco em estabilidade e alta disponibilidade.",
+        "Aplicação prática de engenharia de agentes autônomos de IA para automatizar fluxos operacionais, triagem e resolução de incidentes de Nível 1 (N1).",
+        "Análises avançadas de logs, troubleshooting de serviços, patches corretivos e otimização de procedimentos operacionais alinhados às práticas ITIL."
+      ]
+    },
+    {
+      "role": "Analista de Rede / Suporte Técnico N2",
+      "company": "TLD Teledata",
+      "period": null,
+      "highlights": [
+        "Suporte técnico e sustentação de infraestrutura de conectividade e telecomunicações em ambientes de missão crítica para a Caixa Econômica Federal e rede lotérica associada.",
+        "Diagnóstico avançado de falhas em topologias de rede, monitorização de disponibilidade de links e resolução de incidentes conforme SLA."
+      ]
+    },
+    {
+      "role": "Analista de Desenvolvimento",
+      "company": "CNEC",
+      "period": "Fevereiro de 2014 a Dezembro de 2014",
+      "highlights": [
+        "Desenvolvimento e manutenção de sistemas administrativos e acadêmicos.",
+        "Modelagem e administração de bases de dados relacionais, criação de rotinas de automação e integração de sistemas via web services.",
+        "Levantamento de requisitos de negócio e elaboração de documentação técnica de fluxos e arquitetura."
+      ]
+    },
+    {
+      "role": "Analista de Suporte Técnico N1",
+      "company": "Globalweb Corp",
+      "period": null,
+      "highlights": [
+        "Atendimento, triagem e suporte a sistemas e infraestrutura corporativa para o ambiente cliente COPASA.",
+        "Registro e acompanhamento do ciclo de vida de incidentes e requisições através de plataformas de gestão de serviços de TI (ITSM)."
+      ]
+    },
+    {
+      "role": "Analista de Rede",
+      "company": "Stefanini Brasil",
+      "period": null,
+      "highlights": [
+        "Monitorização proativa da infraestrutura de telecomunicações e equipamentos de camada de rede (switches e routers).",
+        "Acompanhamento de conectividade e tráfego corporativo."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "UNIFIEO",
+      "degree": "Graduação em Tecnologia em Análise e Desenvolvimento de Sistemas (ADS)",
+      "year": "2023"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "ITIL® 4 Foundation in IT Service Management",
+      "year": "2024"
+    }
+  ],
+  "projects": [
+    {
+      "name": "GovernaIA",
+      "description": "Framework de Governança e Auditoria para Agentes de IA — camada de infraestrutura, controle e auditoria determinística desenhada para mitigar riscos de alucinação, vazamento de contexto e violação de regras em agentes autônomos de IA (LLMs)."
+    },
+    {
+      "name": "JuanNutry7",
+      "description": "Plataforma Operacional & Gestão de Atendimento Nutricional — solução sob medida para estruturar, centralizar e acelerar a rotina clínica e operacional de atendimento no setor de saúde e nutrição."
+    },
+    {
+      "name": "Mundo da Duda",
+      "description": "PWA Educativo & Infantil Multi-Tenant — Progressive Web App com foco em segurança cognitiva infantil, navegação controlada e experiência segura para usuários infantis."
+    },
+    {
+      "name": "Sysoft",
+      "description": "Plataforma Empresarial Consolidada (ERP · CRM · CMS) que unifica os três módulos sob uma Fonte Única da Verdade (SSOT relacional multi-tenant) e barramento assíncrono de eventos em tempo real via Redis Streams."
+    },
+    {
+      "name": "TraficAgent",
+      "description": "Automação e Inteligência de Mídia com Agentes Autônomos — sistema de automação e inteligência de dados voltado para mídia de performance e tráfego pago, operando via agentes autônomos para tomada de decisão e monitoramento analítico."
+    }
+  ]
+}
