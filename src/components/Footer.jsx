@@ -35,7 +35,7 @@ export function Footer() {
             yure.mark@gmail.com
           </a>
           <a
-            href="https://www.linkedin.com/company/yure-marketing"
+            href="https://www.linkedin.com/in/yuremark"
             target="_blank"
             rel="noopener noreferrer"
             className="footer-link"

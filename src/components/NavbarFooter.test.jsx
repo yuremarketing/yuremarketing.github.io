@@ -45,7 +45,7 @@ describe('Navbar, Footer & Identidade Visual (Issues #28 / Turno 27)', () => {
     expect(emailLink).toHaveAttribute('href', 'mailto:yure.mark@gmail.com');
 
     const linkedinLink = screen.getByRole('link', { name: /LinkedIn/i });
-    expect(linkedinLink).toHaveAttribute('href', 'https://www.linkedin.com/company/yure-marketing');
+    expect(linkedinLink).toHaveAttribute('href', 'https://www.linkedin.com/in/yuremark');
 
     const githubLink = screen.getByRole('link', { name: /GitHub/i });
     expect(githubLink).toHaveAttribute('href', 'https://github.com/yuremarketing');

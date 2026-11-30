@@ -2,7 +2,7 @@ export const ASSISTANT_CONTACT_CHANNELS = Object.freeze({
   whatsappDisplay: '+55 61 99408-5093',
   whatsappUrl: 'https://wa.me/5561994085093',
   email: 'yure.mark@gmail.com',
-  linkedinUrl: 'https://www.linkedin.com/company/yure-marketing',
+  linkedinUrl: 'https://www.linkedin.com/in/yuremark',
   githubUrl: 'https://github.com/yuremarketing',
 });
 
@@ -36,7 +36,7 @@ const STACK_ANSWER = [
 ].join('\n');
 
 const ABOUT_ANSWER =
-  'O Yure Mark é o engenheiro de software por trás do portfólio yuremarketing. Ele desenvolve aplicações web modernas, arquiteturas escaláveis, agentes de IA e automações sob medida para negócios.';
+  'O Yure Mark (Yure Mark Espíndola da Silva) é AI Engineer & Full Stack Developer, criador do portfólio yuremarketing. Atua no ciclo de vida completo de desenvolvimento de software, integração de sistemas com Inteligência Artificial e engenharia de agentes autônomos, com certificação ITIL 4 Foundation. Veja a trajetória completa em /about.';
 
 const PRIVACY_ANSWER = [
   'Por padrão, esta conversa vive apenas na memória do seu navegador e some quando você recarrega a página — o histórico não é salvo no banco.',
