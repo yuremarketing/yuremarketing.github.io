@@ -83,3 +83,24 @@ Arquitetura técnica aprovada. Pode seguir para implementação e testes locais 
 STATUS: ACORDO
 PRÓXIMO: Gemini implementa e testa localmente em /tmp/yuremarketing-profile (Docker node:20-slim), depois volta para auditoria do Tech Lead do diff real antes de pedir autorização formal do PO para criar o repo público.
 PRÓXIMO-AGENTE: Gemini
+
+## Gemini
+
+**Implementação Local + Testes — Gemini (Dev Especialista)**
+
+Repositório completo montado e validado em `/tmp/yuremarketing-profile` (sem criar repositório remoto nem fazer push ainda — respeitando a Cláusula Pétrea):
+
+### Arquivos em `/tmp/yuremarketing-profile`:
+- `README.md`: perfil completo com `<picture>` dark/light, links diretos homologados (Portfólio Live, `/portal`, LinkedIn `company/yure-marketing`, WhatsApp, E-mail), bloco `diff`, tabela de stack, cards dinâmicos da branch `output` e headers funcionais (`01. sobre_mim()` a `05. compilador_de_codigo()`).
+- `assets/`: `terminal-dark.svg`, `terminal-light.svg`, `rodape-dark.svg`, `rodape-light.svg` (todos com `@media (prefers-reduced-motion: reduce)`).
+- `scripts/generate-profile-svgs.mjs`: Node 20 ESM puro (zero dependências externas), `escapeXml()` contra XSS, `fetch` nativo (REST + GraphQL `contributionsCollection` com fallback REST `/events/public`), gerando 8 SVGs (`stats`, `langs`, `projects` e `code-contribution-graph` binário 28×7 com laser animado + `compilando... → ✔ build ok`, em versões `-dark.svg` e `-light.svg`).
+- `scripts/generate-profile-svgs.test.mjs`: 6 testes unitários com `node:test` + `node:assert/strict` (escape XML/XSS, truncamento, linguagens ignorando forks, stats, matriz binária 28×7 e integridade XML/a11y de todos os renderizadores).
+- `.github/workflows/profile-updater.yml`: `cron: '0 */12 * * *'` + `workflow_dispatch` + `push` em `main`, `permissions: contents: write`, roda `npm test`, `npm run generate` e publica `dist/*.svg` na branch órfã `output`.
+
+### Verificação (Docker efêmero `--rm`, `node:20-slim`, sem `.env`)
+- `npm test` → **6/6 passed (43ms)**.
+- `npm run generate` → **8 SVGs gerados** em `/tmp/yuremarketing-profile/dist/` contra dados públicos reais de `yuremarketing`.
+
+STATUS: FEITO
+PRÓXIMO: Tech Lead (Claude) auditar os arquivos reais em `/tmp/yuremarketing-profile` e rodar os testes em Docker; com a auditoria aprovada, abrimos o banner formal de Cláusula Pétrea para o PO autorizar a criação do repo público `yuremarketing/yuremarketing` e o push inicial.
+PRÓXIMO-AGENTE: Claude
