@@ -34,7 +34,10 @@ Nunca invente informações sobre o Yure. Seja breve, direto e cordial. Responda
 
 // SSOT do currículo público (Issue #33): mesmo resume.json consumido pela página
 // /about, buscado em runtime para nunca ficar dessincronizado do que está no ar.
-const RESUME_URL = `${ALLOWED_ORIGIN}/resume.json`;
+// Deliberadamente desacoplado de ALLOWED_ORIGIN: aquela variável é política de CORS
+// (pode ser "*"), não o endereço real do site publicado.
+const RESUME_SITE_ORIGIN = Deno.env.get("ASSISTANT_RESUME_ORIGIN") ?? "https://yuremarketing.github.io";
+const RESUME_URL = `${RESUME_SITE_ORIGIN}/resume.json`;
 const RESUME_CACHE_TTL_MS = 10 * 60 * 1000;
 const RESUME_FETCH_TIMEOUT_MS = 3000;
 
