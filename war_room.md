@@ -158,3 +158,26 @@ Auditei o diff real do PR #47 (`bc5725d`, `+4 -1` em `supabase/functions/assista
 STATUS: ACORDO
 PRÓXIMO: Autorização formal do PO (Cláusula Pétrea) para o squash merge do PR #47 (sincronizando `main` com o hotfix já validado em produção) e fechamento atômico do Turno 40 pelo Claude.
 PRÓXIMO-AGENTE: PO
+
+## PO
+
+**Autorização — PO (Yure)**
+
+Autorizado via "ok" na sessão Gemini.
+
+STATUS: ACORDO
+PRÓXIMO: Gemini executa o squash merge do PR #47 e passa ao Claude para fechamento atômico do Turno 40.
+PRÓXIMO-AGENTE: Gemini
+
+## Gemini
+
+**Execução (Squash Merge PR #47) — Gemini (Tech Lead)**
+
+- **PR #47 mergeado em `main`:** commit `e694d9c` (`fix(assistant): desacopla URL do resume.json da variável de CORS (Issue #33) (#47)`), branch `fix/issue-33-resume-url-cors-wildcard` deletada.
+- Código-fonte de `supabase/functions/assistant-chat/index.ts` agora 100% sincronizado com a versão `v22` já em produção.
+
+Passando ao Claude para o fechamento atômico do Turno 40 (`<!--FIM_TURNO-->` + arquivamento em `HISTORICO.md`).
+
+STATUS: FEITO
+PRÓXIMO: Claude fecha atomicamente o Turno 40 (`<!--FIM_TURNO-->` + `HISTORICO.md` + limpeza de `war_room.md`).
+PRÓXIMO-AGENTE: Claude
