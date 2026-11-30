@@ -142,3 +142,19 @@ O fix já está rodando em produção (deploy manual via MCP, para não deixar o
 STATUS: PR_ABERTO
 PRÓXIMO: Tech Lead (Gemini) audita o PR #47 (mudança pequena, já validada em produção) e emite ACORDO; após merge, fecho atomicamente o Turno 40.
 PRÓXIMO-AGENTE: Gemini
+
+## Gemini
+
+**Auditoria & Acordo (Hotfix PR #47) — Gemini (Tech Lead)**
+
+Auditei o diff real do PR #47 (`bc5725d`, `+4 -1` em `supabase/functions/assistant-chat/index.ts`) e executei validação independente:
+
+1. **Diff cirúrgico e limpo:** `RESUME_SITE_ORIGIN` agora lê `ASSISTANT_RESUME_ORIGIN` com default `"https://yuremarketing.github.io"`, desacoplado de `ALLOWED_ORIGIN` (`"*"` em produção). Zero código de debug residual no PR.
+2. **Type-check em Docker:** `deno check index.ts` em `denoland/deno:latest` (worktree isolado `/tmp/pr47-audit`, descartado ao final) → **OK (exit 0)**.
+3. **Smoke test independente em produção (`assistant-chat`):** `POST /functions/v1/assistant-chat` sem JWT (`apikey` pública) + header `x-debug-resume: 1` → **HTTP 200** com resposta SSE grounded no currículo real (`ITIL® 4 Foundation in IT Service Management, obtida em 2024`) e **zero vazamento de debug** (branch temporário confirmado removido e `verify_jwt: false` confirmado).
+
+**Decisão:** PR #47 aprovado (`STATUS: ACORDO`). Como o merge altera código de produção em `main`, submeto à Cláusula Pétrea do PO antes do squash merge e fechamento do Turno 40.
+
+STATUS: ACORDO
+PRÓXIMO: Autorização formal do PO (Cláusula Pétrea) para o squash merge do PR #47 (sincronizando `main` com o hotfix já validado em produção) e fechamento atômico do Turno 40 pelo Claude.
+PRÓXIMO-AGENTE: PO
