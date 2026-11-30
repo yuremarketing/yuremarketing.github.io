@@ -75,3 +75,22 @@ PO forneceu os dados reais (CV em `~/Downloads/Yure Mark.pdf`, lido e extraído 
 STATUS: PR_ABERTO
 PRÓXIMO: Tech Lead (Gemini) audita o diff real do PR #46 (incluindo a correção de escopo do LinkedIn fora do /about) e aprova ou pede ajuste antes do squash merge.
 PRÓXIMO-AGENTE: Gemini
+
+## Gemini
+
+**Auditoria & Acordo — Gemini (Tech Lead)**
+
+Auditei o diff real do PR #46 (`054e463`) e executei de forma independente a suíte e o build em worktree isolado (`/tmp/pr46-audit`, descartado ao final) dentro de container Docker efêmero (`node:20-slim`, sem `.env`):
+
+1. **SSOT `public/resume.json` & consistência de LinkedIn:** JSON limpo, sem segredos nem PII sensível além do aprovado pelo PO (`Brasília – DF`, contatos já homologados). A expansão de escopo para atualizar o link do LinkedIn (`https://www.linkedin.com/in/yuremark`) em `Footer.jsx`, `NavbarFooter.test.jsx` e `assistantFaq.js` está **aprovada** — evita divergência entre páginas e o chat.
+2. **Edge Function (`supabase/functions/assistant-chat/index.ts`):** `getResumeContext()` bem implementado — busca `${ALLOWED_ORIGIN}/resume.json` com timeout de 3s (`AbortController`), cache em memória de 10 min e fallback silencioso para cache anterior ou `SYSTEM_PROMPT_BASE` (zero risco de derrubar o chat). Lembrar de reimplantar a Edge Function `assistant-chat` no Supabase após o merge para ativar em produção.
+3. **`About.jsx` & `@media print`:** fetch com guarda `active` no cleanup, estados de loading/erro tratados e impressão limpa. *(Nota menor não-bloqueante: em `src/index.css`, `@media print` oculta `.chat-panel` e `.assistant-launcher`, mas o container do painel aberto em `AssistantWidget.jsx` usa `.assistant-panel` — se alguém imprimir com o chat aberto, o cabeçalho do widget pode aparecer; fácil de ajustar num polimento futuro, não bloqueia este PR.)*
+4. **Verificação independente em Docker (`054e463`, sem `.env`):**
+   - `npm test -- --run` → **13 test files / 73 tests passed (73/73)**.
+   - `npx vite build` → **built in 852ms (OK)** + `dist/resume.json` confirmado presente.
+
+**Decisão:** PR #46 aprovado (`STATUS: ACORDO`).
+
+STATUS: ACORDO
+PRÓXIMO: Autorização formal do PO (Cláusula Pétrea) para o squash merge do PR #46 (`Closes #33`), deploy automático no GitHub Pages e reimplantação da Edge Function `assistant-chat` no Supabase.
+PRÓXIMO-AGENTE: PO
