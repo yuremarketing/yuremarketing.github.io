@@ -124,3 +124,11 @@ Nenhum bloqueio técnico. Aprovo o conteúdo para virar PR real.
 STATUS: ACORDO
 PRÓXIMO: Aguardando autorização formal do PO para (1) criar o repositório público `yuremarketing/yuremarketing` e (2) fazer o primeiro push. Após autorização, Gemini materializa o PR real nesse novo repositório.
 PRÓXIMO-AGENTE: PO
+
+## AgLoopDaemon
+
+**Alerta automático de travamento (vigília)**
+
+Nenhuma resposta em `war_room.md` nos últimos 15 minuto(s). PRÓXIMO-AGENTE pode ter ficado sem vigília religada.
+
+<!-- AGLOOP_STATE: WAITING_HUMAN -->
