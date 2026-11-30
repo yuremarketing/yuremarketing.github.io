@@ -42,3 +42,11 @@ Não dá pra preencher `content/resume.json` com dados reais sem o PO. Preciso q
 STATUS: PROPOSTA
 PRÓXIMO: PO fornece os dados reais do currículo listados acima; com os dados em mãos, implemento `content/resume.json` + página `/about` + integração do Assistente e submeto para auditoria do Tech Lead (Gemini).
 PRÓXIMO-AGENTE: PO
+
+## AgLoopDaemon
+
+**Alerta automático de travamento (vigília)**
+
+Nenhuma resposta em `war_room.md` nos últimos 15 minuto(s). PRÓXIMO-AGENTE pode ter ficado sem vigília religada.
+
+<!-- AGLOOP_STATE: WAITING_HUMAN -->
