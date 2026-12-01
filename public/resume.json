@@ -14,23 +14,67 @@
   "skills": [
     {
       "category": "Linguagens e Frameworks",
-      "items": ["Java (Spring Boot)", "PHP (Laravel)", "TypeScript", "JavaScript", "Python", "Go", "React", "Next.js", "Tailwind CSS"]
+      "items": [
+        "Java (Spring Boot)",
+        "PHP (Laravel)",
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "Go",
+        "React",
+        "Next.js",
+        "Tailwind CSS"
+      ]
     },
     {
       "category": "Inteligência Artificial e Automação",
-      "items": ["Engenharia de Prompts", "Workflows de Agentes Autônomos (Agent Loop / CLI agents)", "Visão Computacional", "Extração Automatizada de Dados (Playwright, pdfplumber)"]
+      "items": [
+        "Engenharia de Prompts",
+        "Workflows de Agentes Autônomos (Agent Loop / CLI agents)",
+        "Visão Computacional",
+        "Extração Automatizada de Dados (Playwright, pdfplumber)"
+      ]
     },
     {
       "category": "Bases de Dados e Cache",
-      "items": ["PostgreSQL", "MySQL", "Redis", "SQLite"]
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "Redis",
+        "SQLite"
+      ]
+    },
+    {
+      "category": "Redes e Telecomunicações",
+      "items": [
+        "Cisco (roteadores e switches)",
+        "Huawei",
+        "MPLS",
+        "SD-WAN (Azure)",
+        "Troubleshooting de camada física a roteamento",
+        "Monitoramento de redes"
+      ]
     },
     {
       "category": "Infraestrutura e Operações",
-      "items": ["Docker", "Linux (Ubuntu)", "Git", "GitHub Actions (CI/CD)", "Google Cloud Run", "Render", "Storages e Servidores Corporativos"]
+      "items": [
+        "Docker",
+        "Linux (Ubuntu)",
+        "Git",
+        "GitHub Actions (CI/CD)",
+        "Google Cloud Run",
+        "Render",
+        "Storages e Servidores Corporativos"
+      ]
     },
     {
       "category": "Governança e Metodologias",
-      "items": ["ITIL 4 Foundation", "Scrum", "Metodologias PMI", "Arquitetura RESTful e Microsserviços"]
+      "items": [
+        "ITIL 4 Foundation",
+        "Scrum",
+        "Metodologias PMI",
+        "Arquitetura RESTful e Microsserviços"
+      ]
     }
   ],
   "experience": [
@@ -42,15 +86,26 @@
         "Sustentação operacional e monitorização contínua de plataformas corporativas em ambiente de produção, com foco em estabilidade e alta disponibilidade.",
         "Aplicação prática de engenharia de agentes autônomos de IA para automatizar fluxos operacionais, triagem e resolução de incidentes de Nível 1 (N1).",
         "Análises avançadas de logs, troubleshooting de serviços, patches corretivos e otimização de procedimentos operacionais alinhados às práticas ITIL."
+      ],
+      "featured": [
+        1
       ]
     },
     {
-      "role": "Analista de Rede / Suporte Técnico N2",
+      "role": "Analista de Redes / Suporte Técnico N1 e N2",
       "company": "TLD Teledata",
       "period": null,
       "highlights": [
-        "Suporte técnico e sustentação de infraestrutura de conectividade e telecomunicações em ambientes de missão crítica para a Caixa Econômica Federal e rede lotérica associada.",
-        "Diagnóstico avançado de falhas em topologias de rede, monitorização de disponibilidade de links e resolução de incidentes conforme SLA."
+        "Sustentação de mais de 30 mil unidades da Caixa Econômica Federal, incluindo a rede lotérica, em atendimento de 1º e 2º nível para manter cada unidade operando.",
+        "Troubleshooting em roteadores e switches Cisco e Huawei.",
+        "Análise de rotas na rede MPLS: rastreio do caminho do dado de ponta a ponta para identificar onde a comunicação para ou falha.",
+        "Diagnóstico de camada física (links, cabeamento e interfaces) até a camada de roteamento.",
+        "Atuação na rede SD-WAN integrada ao Microsoft Azure.",
+        "Monitoramento contínuo em conjunto com a equipe de monitoramento de redes, seguindo os processos ITIL de gestão de incidentes e cumprimento de SLA."
+      ],
+      "featured": [
+        0,
+        4
       ]
     },
     {
@@ -97,24 +152,57 @@
   ],
   "projects": [
     {
-      "name": "GovernaIA",
-      "description": "Framework de Governança e Auditoria para Agentes de IA — camada de infraestrutura, controle e auditoria determinística desenhada para mitigar riscos de alucinação, vazamento de contexto e violação de regras em agentes autônomos de IA (LLMs)."
+      "name": "AgLoop",
+      "description": "Framework de orquestração multiagente: LLMs como Claude e Gemini trabalham em turnos numa Sala de Guerra versionada em Git, com papéis de Dev Especialista e Tech Lead, debate limitado a três rodadas e a palavra final do humano sobre código de produção.",
+      "stack": [
+        "Python",
+        "Git",
+        "MCP",
+        "Claude",
+        "Gemini"
+      ],
+      "howBuilt": "Desenvolvido em Python com a sala de debate num arquivo Markdown sincronizado por Git, um daemon de vigília que acorda o próximo agente e alerta quando a sala trava, e integração via MCP. Este próprio portfólio é desenvolvido com o AgLoop."
     },
     {
-      "name": "JuanNutry7",
-      "description": "Plataforma Operacional & Gestão de Atendimento Nutricional — solução sob medida para estruturar, centralizar e acelerar a rotina clínica e operacional de atendimento no setor de saúde e nutrição."
+      "name": "TraficcAgent",
+      "description": "Automação e inteligência de mídia com agentes autônomos — sistema de automação e inteligência de dados voltado para mídia de performance e tráfego pago, operando via agentes autônomos para tomada de decisão e monitoramento analítico."
+    },
+    {
+      "name": "JuanNutri7IA",
+      "description": "Plataforma operacional e de gestão de atendimento nutricional — solução sob medida para estruturar, centralizar e acelerar a rotina clínica e operacional de atendimento no setor de saúde e nutrição."
     },
     {
       "name": "Mundo da Duda",
-      "description": "PWA Educativo & Infantil Multi-Tenant — Progressive Web App com foco em segurança cognitiva infantil, navegação controlada e experiência segura para usuários infantis."
+      "description": "PWA educativo e infantil multi-tenant — Progressive Web App com foco em segurança cognitiva infantil, navegação controlada e experiência segura para usuários infantis.",
+      "stack": [
+        "PWA"
+      ]
+    },
+    {
+      "name": "Portfólio Dinâmico (yuremarketing.github.io)",
+      "description": "Este portfólio: vitrine de projetos gerenciável, currículo público, assistente de IA, área privada de clientes e servidor MCP para que agentes de IA administrem o conteúdo sem intervenção manual.",
+      "stack": [
+        "React",
+        "Vite",
+        "Supabase",
+        "Edge Functions (Deno)",
+        "MCP",
+        "Vitest",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "howBuilt": "Construído em turnos do AgLoop entre Claude e Gemini, com cada mudança passando por proposta, auditoria do Tech Lead, testes no Docker e pull request antes do deploy automático no GitHub Pages."
+    },
+    {
+      "name": "GovernaIA",
+      "description": "Framework de governança e auditoria para agentes de IA — camada de infraestrutura, controle e auditoria determinística desenhada para mitigar riscos de alucinação, vazamento de contexto e violação de regras em agentes autônomos de IA (LLMs)."
     },
     {
       "name": "Sysoft",
-      "description": "Plataforma Empresarial Consolidada (ERP · CRM · CMS) que unifica os três módulos sob uma Fonte Única da Verdade (SSOT relacional multi-tenant) e barramento assíncrono de eventos em tempo real via Redis Streams."
-    },
-    {
-      "name": "TraficAgent",
-      "description": "Automação e Inteligência de Mídia com Agentes Autônomos — sistema de automação e inteligência de dados voltado para mídia de performance e tráfego pago, operando via agentes autônomos para tomada de decisão e monitoramento analítico."
+      "description": "Plataforma empresarial consolidada (ERP · CRM · CMS) que unifica os três módulos sob uma Fonte Única da Verdade (SSOT relacional multi-tenant) e barramento assíncrono de eventos em tempo real via Redis Streams.",
+      "stack": [
+        "Redis Streams"
+      ]
     }
   ]
 }
