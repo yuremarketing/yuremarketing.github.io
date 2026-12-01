@@ -103,8 +103,13 @@ export function About() {
                     {item.period && <span className="timeline-period">{item.period}</span>}
                   </div>
                   <ul className="timeline-highlights">
-                    {item.highlights.map((highlight) => (
-                      <li key={highlight}>{highlight}</li>
+                    {item.highlights.map((highlight, index) => (
+                      <li
+                        key={highlight}
+                        className={item.featured?.includes(index) ? 'highlight-featured' : undefined}
+                      >
+                        {highlight}
+                      </li>
                     ))}
                   </ul>
                 </li>
@@ -112,8 +117,30 @@ export function About() {
             </ol>
           </section>
 
+          {resume.projects?.length > 0 && (
+            <section className="glass-panel about-card">
+              <h2 className="about-section-title fn-header">03. projetos()</h2>
+              <ul className="projects-list">
+                {resume.projects.map((project) => (
+                  <li key={project.name} className="project-item">
+                    <h3>{project.name}</h3>
+                    <p className="project-description">{project.description}</p>
+                    {project.howBuilt && <p className="project-how">{project.howBuilt}</p>}
+                    {project.stack?.length > 0 && (
+                      <ul className="project-stack" aria-label={`Stack de ${project.name}`}>
+                        {project.stack.map((tech) => (
+                          <li key={tech}>{tech}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section className="glass-panel about-card">
-            <h2 className="about-section-title fn-header">03. stack_tecnologica()</h2>
+            <h2 className="about-section-title fn-header">04. stack_tecnologica()</h2>
             <div className="skills-grid">
               {resume.skills.map((group) => (
                 <div key={group.category} className="skills-group">
@@ -129,7 +156,7 @@ export function About() {
           </section>
 
           <section className="glass-panel about-card">
-            <h2 className="about-section-title fn-header">04. formacao_e_certificacoes()</h2>
+            <h2 className="about-section-title fn-header">05. formacao_e_certificacoes()</h2>
             <ul className="education-list">
               {resume.education.map((edu) => (
                 <li key={edu.institution}>
@@ -314,6 +341,63 @@ export function About() {
           padding-left: 1.1rem;
           font-size: 0.92rem;
           line-height: 1.5;
+          opacity: 0.9;
+        }
+
+        .timeline-highlights li.highlight-featured {
+          color: var(--highlight-color);
+          font-weight: 600;
+          opacity: 1;
+        }
+
+        .timeline-highlights li.highlight-featured::marker {
+          color: var(--highlight-color);
+        }
+
+        .projects-list {
+          display: flex;
+          flex-direction: column;
+          gap: 1.4rem;
+          list-style: none;
+        }
+
+        .project-item {
+          padding-left: 1.1rem;
+          border-left: 2px solid var(--highlight-color);
+        }
+
+        .project-item h3 {
+          font-size: 1.05rem;
+          font-weight: 700;
+          color: var(--highlight-color);
+          margin-bottom: 0.35rem;
+        }
+
+        .project-description,
+        .project-how {
+          font-size: 0.92rem;
+          line-height: 1.5;
+          opacity: 0.9;
+        }
+
+        .project-how {
+          margin-top: 0.35rem;
+        }
+
+        .project-stack {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem;
+          list-style: none;
+          margin-top: 0.6rem;
+        }
+
+        .project-stack li {
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          padding: 0.25rem 0.55rem;
+          border-radius: var(--radius-sm);
+          border: 1px solid var(--card-border);
           opacity: 0.9;
         }
 

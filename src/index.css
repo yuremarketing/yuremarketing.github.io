@@ -3,12 +3,14 @@
   --bg-light: #C9E5CE;
   --fg-light: #000000;
   --accent-light: #1E4395;
+  --highlight-light: #9A3412;
   --card-bg-light: rgba(255, 255, 255, 0.45);
   --card-border-light: rgba(0, 0, 0, 0.08);
 
   --bg-dark: #131212;
   --fg-dark: #CCCCCC;
   --accent-dark: #007ACC;
+  --highlight-dark: #FB923C;
   --card-bg-dark: rgba(26, 26, 26, 0.65);
   --card-border-dark: rgba(255, 255, 255, 0.08);
 
@@ -16,6 +18,7 @@
   --bg-color: var(--bg-light);
   --text-color: var(--fg-light);
   --accent-color: var(--accent-light);
+  --highlight-color: var(--highlight-light);
   --card-bg: var(--card-bg-light);
   --card-border: var(--card-border-light);
 
@@ -23,6 +26,7 @@
     --bg-color: var(--bg-dark);
     --text-color: var(--fg-dark);
     --accent-color: var(--accent-dark);
+    --highlight-color: var(--highlight-dark);
     --card-bg: var(--card-bg-dark);
     --card-border: var(--card-border-dark);
   }
@@ -32,6 +36,7 @@
     --bg-color: light-dark(var(--bg-light), var(--bg-dark));
     --text-color: light-dark(var(--fg-light), var(--fg-dark));
     --accent-color: light-dark(var(--accent-light), var(--accent-dark));
+    --highlight-color: light-dark(var(--highlight-light), var(--highlight-dark));
     --card-bg: light-dark(var(--card-bg-light), var(--card-bg-dark));
     --card-border: light-dark(var(--card-border-light), var(--card-border-dark));
   }
@@ -58,6 +63,7 @@
   --bg-color: var(--bg-light);
   --text-color: var(--fg-light);
   --accent-color: var(--accent-light);
+  --highlight-color: var(--highlight-light);
   --card-bg: var(--card-bg-light);
   --card-border: var(--card-border-light);
 }
@@ -67,6 +73,7 @@
   --bg-color: var(--bg-dark);
   --text-color: var(--fg-dark);
   --accent-color: var(--accent-dark);
+  --highlight-color: var(--highlight-dark);
   --card-bg: var(--card-bg-dark);
   --card-border: var(--card-border-dark);
 }

@@ -67,6 +67,8 @@ interface ResumeCertification {
 interface ResumeProject {
   name: string;
   description: string;
+  stack?: string[];
+  howBuilt?: string;
 }
 
 interface ResumeData {
@@ -105,7 +107,13 @@ function formatResumeForPrompt(resume: ResumeData): string {
     .map((cert) => `- ${cert.name} — ${cert.year}`)
     .join("\n");
 
-  const projects = resume.projects.map((p) => `- ${p.name}: ${p.description}`).join("\n");
+  const projects = resume.projects
+    .map((p) => {
+      const stack = p.stack?.length ? ` Stack: ${p.stack.join(", ")}.` : "";
+      const howBuilt = p.howBuilt ? ` Como foi desenvolvido: ${p.howBuilt}` : "";
+      return `- ${p.name}: ${p.description}${stack}${howBuilt}`;
+    })
+    .join("\n");
 
   return `Nome: ${resume.fullName}
 Título: ${resume.title}

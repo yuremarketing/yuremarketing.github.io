@@ -22,8 +22,21 @@ const RESUME_FIXTURE = {
       role: 'Analista de Sustentação de TI',
       company: 'DAT Tecnologia',
       period: null,
-      highlights: ['Sustentação operacional de plataformas em produção.'],
+      highlights: [
+        'Sustentação operacional de plataformas em produção.',
+        'Agentes autônomos de IA para triagem de incidentes.',
+      ],
+      featured: [1],
     },
+  ],
+  projects: [
+    {
+      name: 'AgLoop',
+      description: 'Orquestração multiagente.',
+      stack: ['Python', 'MCP'],
+      howBuilt: 'Sala de Guerra versionada em Git.',
+    },
+    { name: 'GovernaIA', description: 'Governança de agentes.' },
   ],
   education: [{ institution: 'UNIFIEO', degree: 'Graduação em ADS', year: '2023' }],
   certifications: [{ name: 'ITIL® 4 Foundation', year: '2024' }],
@@ -67,6 +80,29 @@ describe('About (Issue #33 — Currículo público em /about)', () => {
 
     const printButton = screen.getByRole('button', { name: /Baixar \/ Imprimir CV/i });
     expect(printButton).toBeInTheDocument();
+  });
+
+  it('destaca os highlights marcados em featured e renderiza projetos com stack e como foi desenvolvido', async () => {
+    fetchSpy.mockResolvedValueOnce({
+      ok: true,
+      json: async () => RESUME_FIXTURE,
+    });
+
+    render(<About />);
+
+    const featured = await screen.findByText('Agentes autônomos de IA para triagem de incidentes.');
+    expect(featured).toHaveClass('highlight-featured');
+    expect(screen.getByText('Sustentação operacional de plataformas em produção.')).not.toHaveClass(
+      'highlight-featured'
+    );
+
+    expect(screen.getByRole('heading', { name: /03\.\s*projetos\(\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'AgLoop' })).toBeInTheDocument();
+    expect(screen.getByText('Sala de Guerra versionada em Git.')).toBeInTheDocument();
+    const stack = screen.getByRole('list', { name: 'Stack de AgLoop' });
+    expect(stack).toHaveTextContent('Python');
+    expect(stack).toHaveTextContent('MCP');
+    expect(screen.queryByRole('list', { name: 'Stack de GovernaIA' })).not.toBeInTheDocument();
   });
 
   it('mostra mensagem de erro com canais de contato quando o fetch falha', async () => {
